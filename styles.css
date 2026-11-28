@@ -1,17 +1,39 @@
 /* FLAG{CSS_sp3ctre} — one of five. Terminal: flag FLAG{...} */
 /* HOLY // Cybersecurity Portfolio — premium SOC-inspired design */
+/* Design tokens (REDESIGN-PLAN.md phase 1). Role names map 1:1 to the values
+   already in use, so this block changes nothing on screen; the legacy names
+   alias the roles and migrate off in phases 3-6. Quotas are binding. */
 :root{
-  --bg:#05070A; --bg2:#090D12; --card:#10161D; --elev:#151C24;
-  --accent:#FF3355; --accent2:#FF8FA3; --warn:#FFB020; --crit:#FF3B30;
-  --text:#F5F7FA; --muted:#98A2B0; --line:rgba(255,51,85,.12);
-  --line2:rgba(255,255,255,.08); --radius:14px;
+  /* palette roles (plan 3.1): accent budget <=5% of pixels per screen and one
+     red-filled action per screen; semantic colours are state readouts only */
+  --ground:#05070A; --surface-1:#090D12; --surface-2:#10161D; --surface-3:#151C24;
+  --ink:#F5F7FA; --ink-muted:#98A2B0;
+  --accent:#FF3355; --accent-hi:#FF8FA3;
+  --ok:#00FFA3; --warn:#FFB020; --crit:#FF3B30;
+  /* legacy names: aliases only, do not add new usages */
+  --bg:var(--ground); --bg2:var(--surface-1); --card:var(--surface-2); --elev:var(--surface-3);
+  --text:var(--ink); --muted:var(--ink-muted); --accent2:var(--accent-hi);
+  --line:rgba(255,51,85,.12); --line2:rgba(255,255,255,.08); --radius:14px;
+  /* type roles (plan 3.2): the fixed scale 13/16/20/24/34/40/62/150 */
+  --fs-data:13px; --fs-body:16px; --fs-sub:20px; --fs-lead:24px;
+  --fs-statement:34px; --fs-head:40px; --fs-row:62px; --fs-mega:150px;
+  --lh-tight:1.05; --lh-body:1.6;
+  --measure:64ch; --measure-support:36ch;
+  /* spacing scale, 8px base (plan 3.3) */
+  --sp8:8px; --sp16:16px; --sp24:24px; --sp40:40px;
+  --sp64:64px; --sp96:96px; --sp128:128px; --sp160:160px;
+  --page-max:1200px; --page-pad:24px;  /* yields the 144px page margin at 1440 */
+  --sec-pad:128px; --sec-gap:120px;    /* desktop act padding / gap between acts */
+  /* ornament quotas (plan 3.5): one eyebrow per act, true 01-06 only, texture
+     hero-only, accent budget as above, one ambient motion per screen */
+  --accent-budget:5%; --texture-opacity:.045; --grid-cell:44px;
   --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
   --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto} *{animation:none!important;transition:none!important}}
-body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:var(--fs-body);line-height:var(--lh-body);overflow-x:hidden;-webkit-font-smoothing:antialiased}
 ::selection{background:rgba(255,51,85,.28)}
 a{color:inherit}
 .skip{position:absolute;left:-9999px;top:0;background:var(--accent);color:#001318;padding:10px 16px;z-index:200;font-weight:700}
@@ -49,7 +71,7 @@ select:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:2px 
 .ticker-in{display:inline-block;padding:11px 0;font-family:var(--mono);font-size:13px;letter-spacing:.22em;color:var(--muted);animation:tick 30s linear infinite}
 .ticker-in b{color:var(--accent);font-weight:600}
 @keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.wrap{max-width:var(--page-max);margin:0 auto;padding:0 var(--page-pad)}
 .mono{font-family:var(--mono)}
 /* NAV */
 .nav{position:fixed;top:0;left:0;right:0;z-index:100;background:#05070A}

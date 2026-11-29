@@ -46,21 +46,14 @@
 <nav class="nav" aria-label="Primary">
   <div class="nav-in">
     <a class="brand" href="#home"><img class="logo-mark" src="assets/logo.png" alt="HOLY logo">HOLY <b>//</b> <span>SEC</span></a>
-    <div class="links" role="navigation">
-      <a href="#home"><em>01</em>HOME</a>
-      <a href="#about"><em>02</em>ABOUT</a>
-      <a href="#credentials"><em>03</em>CREDENTIALS</a>
-      <a href="#experience"><em>04</em>EXPERIENCE</a>
-      <a href="#arsenal"><em>05</em>ARSENAL</a>
-      <a href="#lab"><em>06</em>LAB</a>
-      <a href="#research"><em>07</em>RESEARCH</a>
-      <a href="#contact"><em>08</em>CONTACT</a>
-      <a href="courses.html"><em>09</em>COURSES</a>
-      <a href="orb.html"><em>10</em>ORB</a>
+    <div class="links">
+      <a href="#credentials">WORK</a>
+      <a href="#research">RESEARCH</a>
+      <a href="playground.html">PLAYGROUND</a>
+      <a href="#about">ABOUT</a>
     </div>
-    <div class="status" title="Simulated interface element"><span class="dot"></span>SYSTEM ONLINE</div>
+    <a class="nav-cta" href="#contact">CONTACT</a>
     <button class="langbtn" id="langBtn" aria-label="Switch language">عربي</button>
-    <button class="pchip" id="pchip" title="Your profile"><span class="pavatar" id="pavatar">◉</span><span id="pname">PROFILE</span></button>
     <button class="burger" id="burger" aria-label="Open menu">☰</button>
   </div>
 </nav>
@@ -90,17 +83,22 @@
     <span class="mono" style="letter-spacing:.2em;font-size:13px;color:var(--accent)">HOLY // NAV</span>
     <button class="xbtn" id="mclose" aria-label="Close menu">✕</button>
   </div>
-  <div style="height:20px"></div>
-  <a class="big" href="#home"><small>01</small>HOME</a>
-  <a class="big" href="#about"><small>02</small>ABOUT</a>
-  <a class="big" href="#credentials"><small>03</small>CREDENTIALS</a>
-  <a class="big" href="#experience"><small>04</small>EXPERIENCE</a>
-  <a class="big" href="#arsenal"><small>05</small>ARSENAL</a>
-  <a class="big" href="#lab"><small>06</small>LAB</a>
-  <a class="big" href="#research"><small>07</small>RESEARCH</a>
-  <a class="big" href="#contact"><small>08</small>CONTACT</a>
-  <a class="big" href="courses.html"><small>09</small>COURSES</a>
-  <a class="big" href="orb.html"><small>10</small>ORB</a>
+  <div class="mmenu-group">SECTIONS</div>
+  <a class="big" href="#credentials">WORK</a>
+  <a class="big" href="#research">RESEARCH</a>
+  <a class="big" href="#about">ABOUT</a>
+  <a class="big" href="#contact">CONTACT</a>
+  <button class="big" id="mmenuProfile">PROFILE</button>
+  <div class="mmenu-group">TOOLS</div>
+  <a class="big" href="playground.html">PLAYGROUND</a>
+  <a class="big" href="vault.html">VAULT</a>
+  <a class="big" href="orb.html">ORB</a>
+  <a class="big" href="courses.html">COURSES</a>
+  <a class="big" href="#terminal">TERMINAL</a>
+  <div class="mmenu-group">LEGAL</div>
+  <a class="big" href="privacy.html">PRIVACY</a>
+  <a class="big" href="disclosure.html">DISCLOSURE</a>
+  <a class="big" href="credits.html">CREDITS</a>
   <div class="mono" style="margin-top:24px;font-size:13px;color:var(--muted)">● SYSTEM ONLINE (SIMULATION)</div>
 </div>
 
@@ -425,24 +423,36 @@
 </div></section>
 </main>
 
-<footer><div class="wrap foot-grid">
-  <div>
-    <div class="mono" id="footBrand" style="color:var(--text);letter-spacing:.14em">HOLY //</div>
-    <div class="mono" style="font-size:13px;margin-top:8px;line-height:2">CYBERSECURITY · PENETRATION TESTING<br>NETWORK SECURITY · RED TEAMING · SECURITY RESEARCH</div>
-    <div class="mono" style="font-size:13px;color:var(--accent);margin-top:8px">THINK LIKE AN ATTACKER. BUILD LIKE A DEFENDER.</div>
+<footer><div class="wrap">
+  <div class="foot-name" id="footBrand"><span>H</span><span>O</span><span>L</span><span>Y</span></div>
+  <div class="foot-motto">THINK LIKE AN ATTACKER. BUILD LIKE A DEFENDER.</div>
+  <div class="foot-cols">
+    <div class="foot-col">
+      <div class="foot-h">SECTIONS</div>
+      <a href="#credentials">WORK</a>
+      <a href="#research">RESEARCH</a>
+      <a href="#about">ABOUT</a>
+      <a href="#terminal">TERMINAL</a>
+      <a href="#contact">CONTACT</a>
+    </div>
+    <div class="foot-col">
+      <div class="foot-h">TOOLS</div>
+      <a href="playground.html">PLAYGROUND</a>
+      <a href="vault.html">VAULT</a>
+      <a href="orb.html">ORB</a>
+      <a href="courses.html">COURSES</a>
+    </div>
+    <div class="foot-col">
+      <div class="foot-h">LEGAL</div>
+      <a href="privacy.html">PRIVACY</a>
+      <a href="disclosure.html">DISCLOSURE</a>
+      <a href="credits.html">CREDITS</a>
+      <a href="#" data-consent-open>COOKIE SETTINGS</a>
+    </div>
   </div>
-  <div class="mono" style="font-size:13px;line-height:2;text-align:right">
-    <a id="ghBtn2" href="https://github.com/" target="_blank" rel="noopener" style="text-decoration:none">GITHUB ↗</a> ·
-    <a id="liBtn2" href="https://www.linkedin.com/" target="_blank" rel="noopener" style="text-decoration:none">LINKEDIN ↗</a><br>
-    <a href="privacy.html">PRIVACY</a> ·
-    <a href="credits.html">CREDITS</a> ·
-    <a href="disclosure.html">DISCLOSURE</a> ·
-    <a href="#" data-consent-open>COOKIE SETTINGS</a><br>
-    © <span id="year">2026</span> KHALIFA (HOLY) — ALL RIGHTS RESERVED.<br>
-    NO PART OF THIS SITE, ITS DESIGN, OR ITS CONTENT MAY BE COPIED, REPRODUCED, OR USED IN ANY FORM WITHOUT EXPLICIT WRITTEN PERMISSION.<br>
-    SIMULATION LABELS MARK FICTIONAL UI · AUTHORIZED TESTING ONLY.<br>
-    <span style="color:var(--accent2)">LEGEND: AN 8+2 CODE FROM 1986 OPENS RED DOORS.</span><br>
-    THE GROUND YOU STAND ON REMEMBERS — KNOCK THRICE.
+  <div class="foot-base">
+    <div>© <span id="year">2026</span> KHALIFA (HOLY) — ALL RIGHTS RESERVED. NO PART OF THIS SITE, ITS DESIGN, OR ITS CONTENT MAY BE COPIED, REPRODUCED, OR USED IN ANY FORM WITHOUT EXPLICIT WRITTEN PERMISSION.</div>
+    <div>SIMULATION LABELS MARK FICTIONAL UI · AUTHORIZED TESTING ONLY.</div>
   </div>
 </div></footer>
 

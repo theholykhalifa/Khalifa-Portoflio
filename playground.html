@@ -20,39 +20,14 @@
 <nav class="nav" aria-label="Primary">
   <div class="nav-in">
     <a class="brand" href="index.html"><img class="logo-mark" src="assets/logo.png" alt="HOLY logo">HOLY <b>//</b> <span>TRAINING GROUND</span></a>
-    <div class="links" role="navigation">
-      <a href="#quiz"><em>01</em>QUIZ</a>
-      <a href="#toolkit"><em>02</em>TOOLKIT</a>
-      <a href="#challenge"><em>03</em>CHALLENGE</a>
-      <a href="#dashboard"><em>04</em>DASHBOARD</a>
-      <a href="index.html"><em>05</em>HOME</a>
-      <a href="courses.html"><em>06</em>COURSES</a>
-      <a href="orb.html"><em>07</em>ORB</a>
+    <div class="links">
+      <a href="index.html#credentials">WORK</a>
+      <a href="index.html#research">RESEARCH</a>
+      <a href="playground.html" aria-current="page">PLAYGROUND</a>
+      <a href="index.html#about">ABOUT</a>
     </div>
-    <div class="status"><span class="dot"></span>SYSTEM ONLINE</div>
-    <button class="pchip" id="pchip" title="Your profile"><span class="pavatar" id="pavatar">◉</span><span id="pname">PROFILE</span></button>
+    <a class="nav-cta" href="index.html#contact">CONTACT</a>
     <button class="burger" id="burger" aria-label="Open menu">☰</button>
-  </div>
-</nav>
-
-<div class="pdrop" id="pdrop" hidden>
-  <div class="avstage">
-    <div class="avbig" id="pdAv" style="width:84px;height:84px">◉</div>
-    <div><div id="pdName" style="font-size:24px;font-weight:900">PROFILE</div>
-    <div class="mono" id="pdSince" style="font-size:13px;color:var(--muted)">No identity — enlist below. Usernames never change.</div></div>
-  </div>
-  <div id="pdEnlist" style="margin-top:12px">
-    <input class="tfield" id="pdInput" placeholder="callsign… (letters, numbers, _-)" maxlength="20" autocomplete="off" spellcheck="false">
-    <div class="avgrid" id="pdNew" style="margin-top:10px"></div>
-    <div class="btnrow" style="margin-top:12px"><button class="btn btn-p" id="pdGo">ENLIST →</button></div>
-  </div>
-  <div id="pdMain" hidden style="margin-top:12px">
-    <div class="mono" style="font-size:13px;letter-spacing:.18em;color:var(--accent)">HERO // PART OF YOUR PROFILE — CHANGE ANYTIME</div>
-    <div class="avgrid" id="pdGrid" style="margin-top:10px"></div>
-    <div id="pdStats" style="margin-top:10px"></div>
-    <div class="btnrow" style="margin-top:10px"><a class="btn btn-g" id="pdFull" href="#dashboard">FULL RECORD →</a></div>
-  </div>
-</div>
   </div>
 </nav>
 
@@ -61,14 +36,21 @@
     <span class="mono" style="letter-spacing:.2em;font-size:13px;color:var(--accent)">HOLY // NAV</span>
     <button class="xbtn" id="mclose" aria-label="Close menu">✕</button>
   </div>
-  <div style="height:20px"></div>
-  <a class="big" href="#quiz"><small>01</small>QUIZ</a>
-  <a class="big" href="#toolkit"><small>02</small>TOOLKIT</a>
-  <a class="big" href="#challenge"><small>03</small>CHALLENGE</a>
-  <a class="big" href="#dashboard"><small>04</small>DASHBOARD</a>
-  <a class="big" href="index.html"><small>05</small>HOME</a>
-  <a class="big" href="courses.html"><small>06</small>COURSES</a>
-  <a class="big" href="orb.html"><small>07</small>ORB</a>
+  <div class="mmenu-group">SECTIONS</div>
+  <a class="big" href="index.html#credentials">WORK</a>
+  <a class="big" href="index.html#research">RESEARCH</a>
+  <a class="big" href="index.html#about">ABOUT</a>
+  <a class="big" href="index.html#contact">CONTACT</a>
+  <div class="mmenu-group">TOOLS</div>
+  <a class="big" href="playground.html" aria-current="page">PLAYGROUND</a>
+  <a class="big" href="vault.html">VAULT</a>
+  <a class="big" href="orb.html">ORB</a>
+  <a class="big" href="courses.html">COURSES</a>
+  <a class="big" href="index.html#terminal">TERMINAL</a>
+  <div class="mmenu-group">LEGAL</div>
+  <a class="big" href="privacy.html">PRIVACY</a>
+  <a class="big" href="disclosure.html">DISCLOSURE</a>
+  <a class="big" href="credits.html">CREDITS</a>
 </div>
 
 <header class="hero wrap pg-hero" id="home" style="padding-bottom:30px">
@@ -236,17 +218,36 @@
 </div></section>
 </main>
 
-<footer><div class="wrap foot-grid">
-  <div>
-    <div class="mono" style="color:var(--text);letter-spacing:.14em">HOLY // TRAINING GROUND</div>
-    <div class="mono" style="font-size:13px;color:var(--accent);margin-top:8px">THINK LIKE AN ATTACKER. BUILD LIKE A DEFENDER.</div>
+<footer><div class="wrap">
+  <div class="foot-name" id="footBrand"><span>H</span><span>O</span><span>L</span><span>Y</span></div>
+  <div class="foot-motto">THINK LIKE AN ATTACKER. BUILD LIKE A DEFENDER.</div>
+  <div class="foot-cols">
+    <div class="foot-col">
+      <div class="foot-h">SECTIONS</div>
+      <a href="index.html#credentials">WORK</a>
+      <a href="index.html#research">RESEARCH</a>
+      <a href="index.html#about">ABOUT</a>
+      <a href="index.html#terminal">TERMINAL</a>
+      <a href="index.html#contact">CONTACT</a>
+    </div>
+    <div class="foot-col">
+      <div class="foot-h">TOOLS</div>
+      <a href="playground.html">PLAYGROUND</a>
+      <a href="vault.html">VAULT</a>
+      <a href="orb.html">ORB</a>
+      <a href="courses.html">COURSES</a>
+    </div>
+    <div class="foot-col">
+      <div class="foot-h">LEGAL</div>
+      <a href="privacy.html">PRIVACY</a>
+      <a href="disclosure.html">DISCLOSURE</a>
+      <a href="credits.html">CREDITS</a>
+      <a href="#" data-consent-open>COOKIE SETTINGS</a>
+    </div>
   </div>
-  <div class="mono" style="font-size:13px;line-height:2;text-align:right">
-    <a href="index.html" style="text-decoration:none">← BACK TO PORTFOLIO</a><br>
-    <a href="privacy.html">PRIVACY</a> ·
-    <a href="credits.html">CREDITS</a> ·
-    <a href="#" data-consent-open>COOKIE SETTINGS</a><br>
-    © <span id="year">2026</span> KHALIFA (HOLY) · ALL RIGHTS RESERVED.
+  <div class="foot-base">
+    <div>© <span id="year">2026</span> KHALIFA (HOLY) — ALL RIGHTS RESERVED. NO PART OF THIS SITE, ITS DESIGN, OR ITS CONTENT MAY BE COPIED, REPRODUCED, OR USED IN ANY FORM WITHOUT EXPLICIT WRITTEN PERMISSION.</div>
+    <div>SIMULATION LABELS MARK FICTIONAL UI · AUTHORIZED TESTING ONLY.</div>
   </div>
 </div></footer>
 

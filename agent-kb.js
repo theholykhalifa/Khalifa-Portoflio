@@ -75,7 +75,7 @@ var HOLY_KB = (function () {
 
   { id:"vault-flags", cat:"site", title:"Vault and flag hunt",
     keys:["vault","flag","flags","hunt","easter egg","easter eggs","treasure","proof"],
-    answer:"vault.html opens only with proof: five flags sleep across this site (source files included — HTML, JS, config, 404). Submit one in the vault, or in the terminal with: flag FLAG{...}. The first flag opens the vault room. I won't spoil the values — hunting is the point.\nThere are other secrets too: the footer hints at an 8+2 code from 1986, a triple knock, and a konami sequence.",
+    answer:"vault.html opens only with proof: five flags sleep across this site (source files included — HTML, JS, config, 404). Submit one in the vault, or in the terminal with: flag FLAG{...}. The first flag opens the vault room. I won't spoil the values — hunting is the point.\nThere are other secrets too: the credits page hints at an 8+2 code from 1986 and a triple knock. The konami sequence exists — no page spells it out.",
     link:{ label:"OPEN VAULT →", href:"vault.html" } },
 
   { id:"arena", cat:"site", title:"Arena / playground",

@@ -48,8 +48,8 @@ function renderDrop(){
   const p=getP();
   const has=!!(p&&p.callsign);
   $("#pdEnlist").hidden=has; $("#pdMain").hidden=!has;
-  $("#pname").textContent=has?p.callsign:"PROFILE";
-  $("#pavatar").innerHTML=has?avatarSVG(p.avatar||0,26):"◉";
+  const pn=$("#pname"); if(pn) pn.textContent=has?p.callsign:"PROFILE";
+  const pa=$("#pavatar"); if(pa) pa.innerHTML=has?avatarSVG(p.avatar||0,26):"◉";
   if(has){
     $("#pdAv").innerHTML=avatarSVG(p.avatar||0,84);
     $("#pdName").textContent=p.callsign.toUpperCase();
@@ -89,13 +89,19 @@ async function enlist(){
   renderDrop(); toast("◉ OPERATIVE "+v+" ENLISTED — welcome.");
 }
 document.addEventListener("DOMContentLoaded",()=>{
-  const chip=$("#pchip"), drop=$("#pdrop");
-  if(!chip||!drop) return;
+  const drop=$("#pdrop"); if(!drop) return;
   renderDrop();
-  chip.addEventListener("click",e=>{e.stopPropagation();drop.hidden=!drop.hidden;if(!drop.hidden)renderDrop();});
+  /* profile left the desktop bar — opened from the ⌘K palette and the mobile menu */
+  window.holyOpenProfile=()=>{drop.hidden=false;renderDrop();};
+  const chip=$("#pchip");
+  if(chip) chip.addEventListener("click",e=>{e.stopPropagation();drop.hidden=!drop.hidden;if(!drop.hidden)renderDrop();});
   document.addEventListener("click",e=>{if(!drop.hidden&&!drop.contains(e.target))drop.hidden=true;});
   document.addEventListener("keydown",e=>{if(e.key==="Escape")drop.hidden=true;});
   $("#pdGo").onclick=enlist;
   $("#pdInput").addEventListener("keydown",e=>{if(e.key==="Enter")enlist();});
+  const mp=$("#mmenuProfile");
+  if(mp) mp.addEventListener("click",e=>{e.stopPropagation();
+    const mm=$("#mmenu"); if(mm) mm.classList.remove("open");
+    window.holyOpenProfile();});
 });
 })();

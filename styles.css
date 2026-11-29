@@ -75,7 +75,8 @@ select:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:2px 
 .mono{font-family:var(--mono)}
 /* NAV */
 .nav{position:fixed;top:0;left:0;right:0;z-index:100;background:#05070A}
-.nav-in{max-width:1280px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;gap:16px}
+/* same margins as .wrap (1200 + 2*24) so the bar and the content share one grid */
+.nav-in{max-width:var(--page-max);margin:0 auto;padding:14px var(--page-pad);display:flex;align-items:center;gap:16px}
 .brand{font-family:var(--mono);font-weight:800;letter-spacing:.14em;font-size:16px;text-decoration:none;white-space:nowrap;display:flex;align-items:center;gap:9px}
 /* logo — single slow glow pulse, nothing more */
 .logo-mark{width:26px;height:26px;object-fit:cover;border-radius:7px;mix-blend-mode:screen;animation:logoGlow 5s ease-in-out infinite}
@@ -86,13 +87,16 @@ select:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:2px 
 .brand span{color:var(--muted);font-weight:400}
 .links{display:flex;gap:4px;margin-left:auto;align-items:center;flex-wrap:nowrap}
 .links a{font-family:var(--mono);font-size:13px;letter-spacing:.08em;color:var(--muted);text-decoration:none;padding:8px 10px;border-radius:8px;transition:.2s;white-space:nowrap}
-/* numbering lives on the section labels and in the mobile menu — the desktop row stays one line */
-.links a em{display:none}
-/* SYSTEM ONLINE chip lives in the mobile menu and the hero telemetry panel;
-   the desktop header row is brand + links + language + profile, one line */
+/* desktop header row = brand + four links + one action + language.
+   Numbering lives on the section labels only; SYSTEM ONLINE lives in the
+   mobile menu and the hero telemetry panel. */
 .nav .status{display:none}
-.links a:hover,.links a.active{color:var(--text);background:rgba(255,51,85,.08)}
-.links a em{font-style:normal;color:var(--accent);opacity:.7;margin-right:5px;font-size:13px}
+.links a:hover{color:var(--ink);background:rgba(255,51,85,.08)}
+/* active = ink text + weight, no box */
+.links a.active{color:var(--ink);background:none;font-weight:700}
+/* one persistent action — neutral fill at rest, arms red on hover */
+.nav-cta{display:inline-flex;align-items:center;background:var(--surface-2);color:var(--ink);border-radius:10px;padding:9px 16px;font-family:var(--mono);font-size:var(--fs-data);letter-spacing:.08em;font-weight:700;text-decoration:none;white-space:nowrap;transition:background .2s,color .2s}
+.nav-cta:hover{background:var(--accent);color:#001318}
 .status{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:13px;letter-spacing:.1em;color:var(--accent2);border:1px solid var(--line);padding:7px 12px;border-radius:99px;background:rgba(255,51,85,.06);white-space:nowrap}
 .dot{width:8px;height:8px;border-radius:50%;background:#00ffa3;box-shadow:0 0 10px #00ffa3;animation:pulse 2s infinite}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
@@ -101,9 +105,9 @@ select:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:2px 
 .mmenu{position:fixed;inset:0;z-index:150;background:rgba(5,7,10,.97);backdrop-filter:blur(20px);display:none;flex-direction:column;padding:24px;overflow-y:auto}
 .mmenu.open{display:flex}
 .mmenu-top{display:flex;justify-content:space-between;align-items:center}
-.mmenu a.big{font-size:clamp(28px,7vw,44px);font-weight:800;letter-spacing:-.02em;text-decoration:none;padding:10px 0;border-bottom:1px solid var(--line2);display:flex;gap:16px;align-items:baseline}
-.mmenu a.big small{font-family:var(--mono);font-size:13px;color:var(--accent)}
-.mmenu a.big:hover{color:var(--accent2)}
+.mmenu .big{font-size:clamp(28px,7vw,44px);font-weight:800;letter-spacing:-.02em;text-decoration:none;padding:12px 0;display:flex;gap:16px;align-items:baseline;background:none;border:none;color:inherit;cursor:pointer;text-align:left;font-family:inherit;width:100%}
+.mmenu .big:hover{color:var(--accent-hi)}
+.mmenu-group{font-family:var(--mono);font-size:var(--fs-data);letter-spacing:.2em;color:var(--ink-muted);margin:26px 0 4px}
 .xbtn{background:none;border:1px solid var(--line2);color:var(--text);border-radius:10px;font-size:20px;padding:8px 14px;cursor:pointer}
 /* HERO */
 /* side padding must survive: .hero also carries .wrap, and zero side padding made
@@ -465,18 +469,11 @@ html[dir=rtl] .kv b,html[dir=rtl] .idrow small{text-align:right}
 .authbar button{background:var(--accent);color:#0a0507;border:none;border-radius:8px;padding:8px 14px;font-family:var(--mono);font-size:13px;font-weight:800;cursor:pointer;letter-spacing:.06em}
 .authbar button.ghost{background:none;border:1px solid var(--line2);color:var(--text)}
 .authbar [hidden]{display:none!important}
-/* header profile chip */
-.pchip{display:flex;align-items:center;gap:8px;text-decoration:none;border:1px solid var(--line2);border-radius:99px;padding:5px 12px 5px 6px;font-family:var(--mono);font-size:13px;letter-spacing:.08em;color:var(--text);white-space:nowrap}
-.pchip{background:rgba(255,255,255,.02);cursor:pointer;color:var(--text)}
-.pchip:hover{border-color:var(--accent)}
-/* header profile dropdown */
+/* header profile dropdown (opened from ⌘K palette / mobile menu) */
 .pdrop{position:fixed;top:64px;right:16px;z-index:400;width:min(380px,93vw);max-height:82vh;overflow-y:auto;background:var(--bg2);border:1px solid rgba(255,51,85,.35);border-radius:16px;padding:20px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
 .pdrop .avgrid{grid-template-columns:repeat(3,1fr)}
 .pdrop .avpick svg{width:52px;height:52px}
 .pdrop .avpick .avimg{width:52px;height:52px}
-.pavatar{width:26px;height:26px;border-radius:50%;overflow:hidden;background:#0a0e13;display:flex;align-items:center;justify-content:center;color:var(--accent);font-size:13px}
-.pavatar svg{width:26px;height:26px;display:block}
-@media(max-width:560px){.pchip #pname{display:none}.pchip{padding:5px 6px}}
 /* profile page */
 .avstage{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
 .avbig{width:150px;height:150px;border-radius:22px;overflow:hidden;border:2px solid var(--accent);background:#0a0e13;box-shadow:0 0 40px rgba(255,51,85,.25)}
@@ -490,7 +487,6 @@ html[dir=rtl] .kv b,html[dir=rtl] .idrow small{text-align:right}
 .avpick.sel small{color:var(--accent2)}
 .avpick.locked{opacity:.55;filter:grayscale(.8)}
 .avimg{width:100%;height:100%;object-fit:cover;display:block}
-.pavatar .avimg{border-radius:50%}
 .avpick .avimg{width:72px;height:72px;margin:0 auto;border-radius:12px}
 /* packet defender */
 #gameCv{width:100%;max-width:560px;margin:0 auto;display:block;height:auto;border:1px solid var(--line2);border-radius:12px;background:#04070b;touch-action:none;cursor:crosshair}
@@ -705,16 +701,29 @@ body.recruiter::before{content:"RECRUITER VIEW — CLEAN PROFILE · CLICK ◉ BE
 .cform{display:grid;gap:12px}
 .cform input,.cform textarea{background:var(--card);border:1px solid var(--line2);border-radius:10px;color:var(--text);padding:13px 15px;font-family:var(--sans);font-size:16px;width:100%}
 .cform input:focus,.cform textarea:focus{outline:1px solid var(--accent);border-color:var(--accent)}
-footer{padding:48px 0 32px;color:var(--muted);font-size:13px}
-.foot-grid{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+/* FOOTER — the giant name returns full-width, then three link columns,
+   then one base line (copyright + simulation notice). No rules, no socials. */
+footer{padding:0 0 32px;color:var(--ink-muted);font-size:var(--fs-data)}
+.foot-name{display:flex;justify-content:space-between;color:var(--ink);font-weight:900;letter-spacing:-.04em;font-size:clamp(64px,13vw,var(--fs-mega));line-height:1;padding-top:48px}
+.foot-name span{transition:color .2s}
+.foot-name:hover span{color:var(--accent)}
+.foot-motto{font-family:var(--mono);color:var(--accent);letter-spacing:.14em;padding:18px 0 44px}
+.foot-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.foot-h{font-family:var(--mono);font-size:var(--fs-data);letter-spacing:.2em;color:var(--ink);margin-bottom:14px}
+.foot-col{display:flex;flex-direction:column;gap:10px}
+.foot-col a{font-family:var(--mono);font-size:var(--fs-data);letter-spacing:.08em;color:var(--ink-muted);text-decoration:none}
+.foot-col a:hover{color:var(--accent-hi)}
+.foot-base{display:flex;justify-content:space-between;gap:16px 32px;flex-wrap:wrap;padding-top:44px;font-family:var(--mono);line-height:1.8}
+.foot-base>div:first-child{max-width:72ch}
 .reveal{opacity:0;transform:translateY(26px);transition:.7s}
 .reveal.vis{opacity:1;transform:none}
 .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--elev);border:1px solid var(--accent);color:var(--text);font-family:var(--mono);font-size:13px;padding:12px 20px;border-radius:10px;opacity:0;z-index:300;transition:.3s;pointer-events:none}
 .toast.show{opacity:1;transform:translateX(-50%)}
 /* the desktop link row fits on one line above ~1180px; below that the burger takes
-   over (the mobile menu carries the same links, numbered, plus SYSTEM ONLINE) */
+   over (the mobile menu carries the same sections, grouped, plus SYSTEM ONLINE) */
 @media(max-width:1180px){
   .links{display:none}
+  .nav-cta{display:none}
   .burger{display:block}
   .hero-sub{font-size:34px}
 }
@@ -731,7 +740,7 @@ footer{padding:48px 0 32px;color:var(--muted);font-size:13px}
   .hero{padding-top:120px}
   .kv{grid-template-columns:1fr;gap:2px}
 }
-@media(max-width:560px){.cred-grid,.res-grid{grid-template-columns:1fr}.wrap{padding:0 16px}.ops-grid{grid-template-columns:1fr 1fr}.hero-sub{font-size:24px}}
+@media(max-width:560px){.cred-grid,.res-grid{grid-template-columns:1fr}.wrap{padding:0 16px}.ops-grid{grid-template-columns:1fr 1fr}.hero-sub{font-size:24px}.foot-cols{grid-template-columns:1fr 1fr}.foot-name{padding-top:32px}}
 /* below ~378px the 2-col ops grid can't fit its longest label (RECONNAISSANCE)
    — single column instead of letting the track blow past the viewport */
 @media(max-width:380px){.ops-grid{grid-template-columns:1fr}}

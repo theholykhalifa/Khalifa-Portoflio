@@ -528,7 +528,7 @@ const PAL=[
   ["Experience","Industry exposure","#experience"],["Arsenal","Skill matrix","#arsenal"],
   ["Operations","Pentest methodology","#operations"],["SOC","Operations center","#soc"],
   ["Lab","Case studies","#lab"],["Notes","Field write-ups","#notes"],["Reports","Samples & workflow","#reports"],["Toolkit","Browser utilities","playground.html#toolkit"],["Challenge","Daily + mini-CTF","playground.html#challenge"],["Dashboard","Your record","playground.html#dashboard"],["Quiz","Vuln + security drills","playground.html#quiz"],["Research","Currently exploring","#research"],
-  ["Terminal","Interactive console","#terminal"],["Contact","Let's talk","#contact"],
+  ["Terminal","Interactive console","#terminal"],["Contact","Let's talk","#contact"],["Profile","Callsign & avatar","@profile"],
 ];
 let palSel=0;
 function openPal(){ $("#pal").classList.add("open"); $("#palInput").value=""; palList(""); setTimeout(()=>$("#palInput").focus(),30); }
@@ -536,7 +536,10 @@ function closePal(){ $("#pal").classList.remove("open"); }
 function palList(q){
   const f=PAL.filter(p=>(p[0]+p[1]).toLowerCase().includes(q.toLowerCase()));
   $("#palList").innerHTML=f.map((p,i)=>`<button data-t="${p[2]}" class="${i===palSel?"sel":""}"><small>→</small><b>${p[0]}</b><small>${p[1]}</small></button>`).join("")||`<div style="padding:16px;color:var(--muted)" class="mono">no match</div>`;
-  $$("#palList button").forEach(b=>b.onclick=()=>{closePal();document.querySelector(b.dataset.t)?.scrollIntoView({behavior:"smooth"});});
+  $$("#palList button").forEach(b=>b.onclick=e=>{closePal();const t=b.dataset.t;
+    if(t[0]==="@"){e.stopPropagation();window.holyOpenProfile&&window.holyOpenProfile();}
+    else if(t[0]==="#"){document.querySelector(t)?.scrollIntoView({behavior:"smooth"});}
+    else location.href=t;});
 }
 
 /* ---------- boot ---------- */
@@ -662,7 +665,7 @@ function maintenanceMode(){
   $$(".avail-fill").forEach(el=>el.textContent=HOLY_PROFILE.openTo.join(" · "));
   $("#year").textContent=new Date().getFullYear();
   $("#ghBtn").href=HOLY_SOCIALS.github; $("#liBtn").href=HOLY_SOCIALS.linkedin; $("#mailBtn").href=HOLY_SOCIALS.email;
-  $("#ghBtn2").href=HOLY_SOCIALS.github; $("#liBtn2").href=HOLY_SOCIALS.linkedin;
+  const g2=$("#ghBtn2"),l2=$("#liBtn2"); if(g2)g2.href=HOLY_SOCIALS.github; if(l2)l2.href=HOLY_SOCIALS.linkedin;
 
   // reveal on scroll
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("vis");io.unobserve(e.target);}}),{threshold:.12});
@@ -967,7 +970,7 @@ function applyLang(l){
   try{localStorage.setItem("holy_lang",holyLang)}catch(e){}
   document.documentElement.lang=holyLang;
   document.documentElement.dir=holyLang==="ar"?"rtl":"ltr";
-  $$(".links a,.mmenu a.big").forEach(a=>{
+  $$(".links a,.mmenu a.big,.nav-cta").forEach(a=>{
     if(!a.dataset.orig) a.dataset.orig=a.innerHTML;
     if(holyLang==="ar"){const f=a.querySelector("em,small");
       a.innerHTML=(f?f.outerHTML:"")+(NAV_AR[a.getAttribute("href")]||"");}

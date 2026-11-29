@@ -379,7 +379,7 @@ const HOLY_PGP_FP = "689B D5F7 560E A3E6 B246 EE16 588B 7097 6549 7307";
 
 /* Arabic chrome dictionary (technical body copy stays English by design).
    Keys applied via innerHTML — single quotes safe inside. */
-const NAV_AR = {"#home":"الرئيسية","#about":"من أنا","#credentials":"الشهادات","#experience":"الخبرة","#arsenal":"الترسانة","#lab":"المختبر","#research":"البحث","#contact":"تواصل"};
+const NAV_AR = {"#home":"الرئيسية","#about":"من أنا","#credentials":"الشهادات","#experience":"الخبرة","#arsenal":"الترسانة","#lab":"المختبر","#research":"البحث","#contact":"تواصل","#terminal":"الطرفية","playground.html":"ساحة التدريب","vault.html":"الخزنة","orb.html":"الكرة","courses.html":"الدورات","privacy.html":"الخصوصية","disclosure.html":"الإفصاح","credits.html":"الاعتمادات"};
 const HOLY_I18N = {
 kicker: "الأمن السيبراني // ملف أمني شخصي",
 heroSub: "أنا لا أستخدم الأنظمة فقط.<br>أتعلّم<br><span class='cy'>كيف تفشل.</span>",
